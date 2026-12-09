@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: Please cite the preprint accompanying this Lean project.
+title: The sharp lower bound and equality cases for four-constituent word-order optimality
+authors:
+  - family-names: Su
+    given-names: xinping
+    orcid: https://orcid.org/0009-0000-5308-3012
+version: 1.0.0
+date-released: 2026-12-09
+repository-code: https://github.com/piggy20060821/word-order-four

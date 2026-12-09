@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage[left=1in,right=1in,top=.83in,bottom=.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\Sym}{\operatorname{Sym}}
+\DeclareMathOperator{\supp}{supp}
+\title{The sharp lower bound and equality cases for\\four-constituent word-order optimality}
+\author{Su xinping\\[-2pt]\small ORCID \href{https://orcid.org/0009-0000-5308-3012}{0009-0000-5308-3012}}
+\date{9 December 2026}
+\hypersetup{pdftitle={The sharp lower bound and equality cases for four-constituent word-order optimality},pdfauthor={Su xinping}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The swap-distance optimality index $\Omega$ compares the mean distance between word orders with the distances obtained by shuffling the same probabilities. For four constituents we prove that $\Omega\geq-66/49$ wherever the index is defined. Equality holds exactly when two mutually reversed orders have weights strictly on the same side of the common weight of the other 22 orders. Thus the minimum is attained at support sizes 2, 22, 23, and 24. At every other support size of at least two it is an unattained infimum. The proof expands a weight vector into nested indicator functions and uses exact integer bounds for the resulting distance sums.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 05C12, 05A05. \qquad
+\textbf{Keywords.} Swap distance, permutohedron, word order, optimality index.
+
+\section{Introduction}
+The mean adjacent-swap distance between two independently sampled orders depends both on their frequencies and on how those frequencies sit on the permutohedron. Franco-S\'anchez, Mart\'{\i}-Llobet and Ferrer-i-Cancho studied this mean on permutohedra arising from three- and four-constituent orders~\cite{franco}. Ferrer-i-Cancho then proposed the normalized index $\Omega$, whose zero is a random reassignment of the same frequencies and whose value one is the best reassignment~\cite[Section II.1]{ferrer}. Negative values describe assignments with greater average distance than the shuffled baseline. A sharp lower endpoint gives a scale for interpreting those values.
+
+Appendix B.3 of~\cite{ferrer} asks whether $\Omega$ can fall below $-3/2$ for three constituents and more than three positive probabilities. The three-constituent result in~\cite{su3} gives the bound $-3/2$ by comparing nested distance sums. Here we determine the sharp endpoint for four constituents and characterize every distribution attaining it. The proof uses the same nested-set reduction, with a reference arrangement suited to the 24-vertex graph. Strictness of the finite coefficient bounds forces the equality distributions to have just two exceptional weights.
+
+\section{Setting and main result}
+Let $V$ be the set of the 24 permutations of four constituents. We represent an order by its rank vector $u=(u_1,u_2,u_3,u_4)$, where $u_i$ is the position of constituent $i$. Set
+\[
+ d(u,v)=\#\{1\leq a<b\leq4:(u_a<u_b)\ \text{and}\ (v_a<v_b)
+                   \text{ have different truth values}\}.
+\]
+This is the least number of swaps of adjacent constituents that transforms one order into the other. An adjacent swap changes the relative order of its two constituents and of no other pair. Sorting the sequence of target ranks by adjacent inversions gives a path of exactly the indicated length. The reverse of $u$ has rank vector $\overline u=(5-u_i)_{i=1}^4$. It is the unique vertex at distance six from $u$.
+
+For $p\colon V\to[0,\infty)$, write
+\[
+ D(p)=\sum_{u,v\in V}p_up_vd(u,v),\qquad
+ L(p)=\min_{\sigma\in\Sym(V)}D(p\circ\sigma),\qquad
+ R(p)=\frac{1}{24!}\sum_{\sigma\in\Sym(V)}D(p\circ\sigma).
+\]
+Here $\sigma$ ranges over all reassignments of the 24 weights. When $R(p)>L(p)$, define $\Omega(p)=(R(p)-D(p))/(R(p)-L(p))$. Scaling all weights by the same positive factor leaves $\Omega$ unchanged.
+
+\begin{theorem}\label{thm:main}
+For every nonnegative weight vector on $V$,
+\[
+                     49D(p)+66L(p)\leq115R(p).
+\]
+Consequently, if $R(p)>L(p)$, then $\Omega(p)\geq-66/49$. Equality holds if and only if
+\[
+           p=c\ones+x e_u+y e_{\overline u}
+           \qquad\text{for some }u\in V,\quad xy>0,
+\]
+where $e_u$ is the indicator of $\{u\}$ and all entries of $p$ are nonnegative. In particular the two exceptional weights are both above the common weight $c$ or both below it.
+\end{theorem}
+
+\section{A finite inequality for nested sets}
+For subsets $A,B\subseteq V$, put $H(A,B)=\sum_{u\in A,v\in B}d(u,v)$. For $1\leq i\leq j\leq24$ write
+\[
+ M_{ij}=\max\{H(A,B): A\subseteq B,\ |A|=i,\ |B|=j\}.
+\]
+Let $I_i$ be the first $i$ rank vectors of the following order, and set $W_{ij}=H(I_i,I_j)$.
+\[
+\begin{array}{rrrrrrrr}
+1234&1324&2134&3124&1243&1342&1423&2314\\
+2341&2143&3214&2431&3241&1432&4132&4123\\
+3142&2413&4213&4312&3412&4231&3421&4321
+\end{array}
+\]
+Each row sum $\sum_{v\in V}d(u,v)$ equals 72, because each of the six constituent pairs is reversed in exactly 12 orders. Therefore the mean distance between a uniformly chosen ordered pair of distinct vertices is $72/23$. For nested sizes $i,j$, the corresponding expected value of $H$ is $(72/23)i(j-1)$, since exactly $i$ pairs lie on the diagonal.
+
+\begin{lemma}\label{lem:certificate}
+For all $1\leq i\leq j\leq24$ the integer
+\[
+ C_{ij}=360i(j-1)-49M_{ij}-66W_{ij}
+\]
+is nonnegative. For $j<24$ it is zero exactly at
+\[
+          (1,1),(1,2),(2,2),(22,22),(22,23),(23,23).
+\]
+All entries with $j=24$ are zero.
+\end{lemma}
+
+\begin{proof}
+Relabeling the four constituents acts transitively by isometries, so for $i\geq1$ we may require the identity $1234$ to lie in $A$. First compute the entries with $i+j\leq24$. Enumerate the subsets $A$ containing the identity with $i\leq12$. For such $A$, put $c_A(v)=\sum_{u\in A}d(u,v)$. For each $k=0,\ldots,24-2i$, the maximum over $B$ extending this $A$ with $|B|=i+k$ equals
+\[
+                   H(A,A)+\text{sum of the $k$ largest }c_A(v)\text{ for }v\notin A.
+\]
+Indeed the remaining $k$ terms of $H(A,B)$ can be chosen independently, subject only to taking distinct vertices outside $A$. Take the maximum of this expression over the enumerated $A$.
+
+For $i+j>24$, use
+\[
+ M_{ij}=72(i+j-24)+M_{24-j,\,24-i},\qquad M_{0,k}=0 .
+\]
+For every $A\subseteq B$, summing over the rows of $A$ and of $V\setminus B$ gives
+\[
+ H(A,B)=72(i+j-24)+H(V\setminus B,V\setminus A).
+\]
+The complement operation bijects the two families being maximized over, so the identity applies to their maxima. The remaining sums $W_{ij}$ are computed directly from the displayed reference order.
+
+For reproducibility, the following pseudocode specifies the integer computation. The supplied script and a separate Lean checker implement it, and the 300 values are included as a CSV file.
+\begin{verbatim}
+for A containing 1234 with size i <= 12:
+    S = [sum(d(u,v) for u in A) for v outside A]
+    sort S in descending order
+    H = sum(d(u,v) for u,v in A)
+    for k from 0 through 24-2*i:
+        M[i,i+k] = max(M[i,i+k], H + sum(S[0:k]))
+for 1 <= i <= j <= 24:
+    if i+j > 24: M[i,j] = 72*(i+j-24) + M[24-j,24-i]
+    W[i,j] = sum(d(u,v) for u in I_i and v in I_j)
+    C[i,j] = 360*i*(j-1) - 49*M[i,j] - 66*W[i,j]
+\end{verbatim}
+The first loop visits $\sum_{r=0}^{11}\binom{23}{r}=4{,}194{,}304$ inner sets. The calculation gives the six off-final-column zero entries displayed above. For the final column, $H(A,V)=72i$ for every $A$ of size $i$, which gives $C_{i,24}=0$ directly.
+\end{proof}
+
+\section{The lower bound and its equality cases}
+Order the vertices so that their weights decrease. Let $s_i$ be the $i$-th weight, set $s_{25}=0$, and put $t_i=s_i-s_{i+1}\geq0$. With $A_i$ the first $i$ vertices in this order, the weight vector is $p=\sum_i t_i\ones_{A_i}$. For the reference assignment put the same ranked weights on the displayed reference vertices and denote its distance form by $D_{\rm ref}$. It is an allowed reassignment, so $L(p)\leq D_{\rm ref}$. Bilinearity, and averaging each distinct ordered pair under a uniform permutation, give
+\[
+ \begin{split}
+  D(p)&=\sum_{i,j}t_it_jH(A_i,A_j),\\
+  D_{\rm ref}&=\sum_{i,j}t_it_jW_{\min(i,j),\,\max(i,j)},\\
+  R(p)&=\frac{72}{23}\sum_{i,j}t_it_j\min(i,j)(\max(i,j)-1)
+       =\frac{72}{23}\sum_{u\ne v}p_up_v .
+ \end{split}
+\]
+Since $115(72/23)=360$, the coefficient inequality of Lemma~\ref{lem:certificate}, multiplied by $t_it_j$ and summed, gives $49D(p)+66D_{\rm ref}\leq115R(p)$. Replacing $D_{\rm ref}$ by $L(p)$ proves the first conclusion of Theorem~\ref{thm:main}. Dividing by the positive denominator gives the assertion about $\Omega$.
+
+Suppose equality holds and the denominator is positive. Every pair with $t_i t_j>0$ must have zero certified slack. The diagonal entries limit nonconstant positive gaps to indices $1,2,22,23$. The cross entries between $\{1,2\}$ and $\{22,23\}$ have positive slack. Thus the nonconstant gaps all belong to one of these groups. A vector of the first type has up to two larger weights above the common value of the other 22. A vector of the second type has up to two smaller weights below it. A constant vector or a vector with one exceptional entry has equal energy under every permutation, by the constant row sum and zero diagonal. Its denominator is zero. Thus exactly two entries differ from the common value, in the same direction.
+
+For such a vector $p=c\ones+x e_u+y e_v$ with $u\ne v$ and $xy>0$, expand the distance form to get
+\[
+\begin{split}
+ K&=24\cdot72\,c^2+144c(x+y),\\
+ D(p)&=K+2xy\,d(u,v),\qquad
+ L(p)=K+2xy,\qquad
+ R(p)=K+2xy(72/23).
+\end{split}
+\]
+The formulas for $L$ and $R$ follow by assigning the two exceptional entries to any ordered pair of distinct vertices. Hence $R-L=2xy(72/23-1)>0$. The index equals $-66/49$ exactly when $d(u,v)=6$, that is, when $v=\overline u$. This gives both directions of the equality classification.
+
+\begin{corollary}\label{cor:support}
+For every prescribed support size $m$ from 2 to 24, the infimum of $\Omega$ is $-66/49$. It is attained exactly for $m\in\{2,22,23,24\}$.
+\end{corollary}
+
+\begin{proof}
+In the two-high case, $c=0$ gives support 2 and $c>0$ gives support 24. In the two-low case, $c>0$ and exactly zero, one, or two exceptional entries may vanish. These give support 24, 23, and 22. Explicit unnormalized examples are listed below. The remaining vertices each have weight $c$.
+\[
+\begin{array}{c|rrr}
+\text{support}& c & p_u & p_{\overline u}\\ \hline
+2  & 0 & 1 & 1\\
+22 & 1 & 0 & 0\\
+23 & 2 & 0 & 1\\
+24 & 3 & 1 & 2
+\end{array}
+\]
+Starting with the support-2 example, give $m-2$ additional vertices a common weight $\varepsilon>0$ and normalize. The forms $D$ and $R$ are continuous, and $L$ is the minimum of finitely many continuous forms. The denominator stays positive for sufficiently small $\varepsilon$, so the scores converge to $-66/49$. This proves the infimum on all support classes. Theorem~\ref{thm:main} gives the attainment criterion.
+\end{proof}
+
+\paragraph{Reproduction and contributions.}
+The \href{https://github.com/piggy20060821/word-order-four}{source repository} contains the integer table, its independent replay, and a Lean 4.36.0 project. The Lean theorems \texttt{omega\_lower\_bound}, \texttt{omega\_eq\_iff}, and \texttt{support\_infimum} certify the bound, equality classification, and infimum by support size. The proof checks that the finite enumerator covers all needed subsets. Its closed finite checks use Lean's \texttt{native\_decide}. The starting materials were an integer certificate and replay script supplied by the author. OpenAI Codex assisted with the proof development, Lean formalization, verification, and manuscript preparation.
+
+\begin{thebibliography}{9}
+\bibitem{franco}
+V.~Franco-S\'anchez, A.~Mart\'{\i}-Llobet and R.~Ferrer-i-Cancho,
+Swap distance minimization beyond entropy minimization in word order variation,
+\emph{Journal of Quantitative Linguistics} \textbf{33} (2026), 305--353.
+\href{https://doi.org/10.1080/09296174.2025.2585611}{doi:10.1080/09296174.2025.2585611}.
+
+\bibitem{ferrer}
+R.~Ferrer-i-Cancho,
+How to measure the optimality of word or gesture order with respect to the principle of swap distance minimization,
+\href{https://arxiv.org/abs/2604.01938v7}{arXiv:2604.01938v7} (2026).
+
+\bibitem{su3}
+Su xinping,
+A sharp lower bound for word-order optimality on the three-constituent permutohedron,
+preprint (2026).
+\href{https://doi.org/10.5281/zenodo.24979514}{doi:10.5281/zenodo.24979514}.
+\end{thebibliography}
+\end{document}
