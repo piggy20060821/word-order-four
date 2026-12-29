@@ -9,7 +9,7 @@ from pathlib import Path
 if not __debug__:
     raise SystemExit("Run Python with assertions enabled.")
 
-def verify(n, A, B, mu, rate, gamma):
+def verify(n, A, B, mu, rate, gamma, expected_triples, minimum, span):
     proper = set(range(1, n))
     C, K = {}, {}
     with (Path(__file__).parent/f'coefficients{n}.csv').open() as file:
@@ -67,8 +67,10 @@ def verify(n, A, B, mu, rate, gamma):
             if rhs > 0:
                 ratios.append(lhs/rhs)
             total += 1
+    assert total == expected_triples and min(ratios) == minimum
+    assert A/rate == span
     print(f'N={n}, gamma={gamma}, {total} triples, minimum positive-denominator ratio {min(ratios)}')
-    print(f'  rate {rate}, resulting factor {A/(2*rate)}')
+    print(f'  rate {rate}, residual range factor {span}, midpoint error factor {span/2}')
 
-verify(6,2,3,Q(9,5),Q(10,11),1)
-verify(24,49,66,Q(72,23),Q(49,4),32)
+verify(6,2,3,Q(9,5),Q(10,11),1,420,Q(10,11),Q(11,5))
+verify(24,49,66,Q(72,23),Q(49,4),32,20250,Q(12489,971),Q(4))

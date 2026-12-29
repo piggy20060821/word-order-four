@@ -1,4 +1,4 @@
 N=6, gamma=1, 420 triples, minimum positive-denominator ratio 10/11
-  rate 10/11, resulting factor 11/10
+  rate 10/11, residual range factor 11/5, midpoint error factor 11/10
 N=24, gamma=32, 20250 triples, minimum positive-denominator ratio 12489/971
-  rate 49/4, resulting factor 2
+  rate 49/4, residual range factor 4, midpoint error factor 2

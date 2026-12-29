@@ -3,3 +3,6 @@
 'LayerStability.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LayerStability.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LayerStability.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerStability.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerStability.all_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerStability.range_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
