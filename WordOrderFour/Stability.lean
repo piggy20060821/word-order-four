@@ -273,7 +273,7 @@ private theorem blend (q : J → ℝ) (x : J → I → ℝ) (v : I → ℝ) :
 def selfForm (x : J → I → ℝ) (F : I → I → ℝ) (r s : J) : ℝ :=
   ∑ i, ∑ j, x r i * x s j * F i j
 
-private theorem bilinear (q : J → ℝ) (x : J → I → ℝ) (F : I → I → ℝ) :
+theorem bilinear (q : J → ℝ) (x : J → I → ℝ) (F : I → I → ℝ) :
     square (mixture q x) F = square q (selfForm x F) := by
   unfold square selfForm mixture
   simp only [sum_mul,mul_sum]

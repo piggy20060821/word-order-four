@@ -15,7 +15,14 @@ trap 'rm -rf "$tmp"' EXIT
 )
 python3 "$here/triples.py" | tee "$tmp/triples.log"
 cmp "$tmp/triples.log" "$here/triples.log"
+python3 "$here/witness.py" | tee "$tmp/witness.log"
+cmp "$tmp/witness.log" "$here/witness.log"
 if [[ "${1:-}" == "--tables" ]]; then exit 0; fi
 # Run 'lake exe cache get' first to make the pinned Mathlib available.
 lake env lean -j1 -DwarningAsError=true WordOrderFour/Stability.lean | tee "$tmp/stability.log"
 cmp "$tmp/stability.log" "$here/stability.log"
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-1}"
+lake build WordOrderFour.Exact
+lake env lean -j1 -DwarningAsError=true audit/Exact.lean | tee "$tmp/exact.log"
+if grep -q "sorryAx" "$tmp/exact.log"; then exit 1; fi
+cmp "$tmp/exact.log" "$here/exact.log"
