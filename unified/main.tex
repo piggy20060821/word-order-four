@@ -1,0 +1,270 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hmargin=1in,vmargin=0.76in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\m}{\mu}
+\newcommand{\R}{\mathbb R}
+\newcommand{\hh}{\widehat H}
+\newcommand{\ind}{\mathbf 1}
+\hypersetup{pdftitle={Sharp bounds and stability for word-order optimality with three and four constituents},pdfauthor={Xinping Su}}
+\begin{document}
+\begin{center}
+{\LARGE Sharp bounds and stability for word-order\\[3pt] optimality with three and four constituents\par}
+\vspace{.8em}
+{\large Xinping Su}\\[3pt]
+Independent researcher, Wuhan, China\\[3pt]
+{\small\href{https://orcid.org/0009-0000-5308-3012}{ORCID 0009-0000-5308-3012}\qquad
+\href{mailto:13124268021@163.com}{13124268021@163.com}}\\[3pt]
+29 December 2026
+\end{center}
+\begin{abstract}
+For three and four constituents, the least possible swap-distance optimality scores are \(-3/2\) and \(-66/49\). At either endpoint two reversed orders have weights strictly above or strictly below a common background weight. We prove a quantitative converse. If the score is within \(\varepsilon\) of its lower endpoint, all weights except possibly two reversed orders lie in an interval of length at most \(11\varepsilon/5\) or \(4\varepsilon\) times the observed range, respectively. The exceptional weights can be chosen at the same end of the sorted list. We derive both estimates from nested sets and an exact check on triples of vectors. The method also gives sharp bounds on the gap between the mean and minimum reassignment costs. This paper combines the two earlier endpoint studies and adds the stability results.
+\end{abstract}
+\noindent\textbf{Keywords.} Word order, swap distance, permutohedron, stability, rearrangements.\\
+\textbf{MSC 2020.} 05C12, 05A05, 05A20.
+
+\section{Introduction}
+The same list of frequencies can describe languages with very different mean distances between their word orders. Franco-S\'anchez, Mart\'{\i}-Llobet and Ferrer-i-Cancho~\cite{franco} studied these distances for three and four constituents. Ferrer-i-Cancho~\cite{ferrer} proposed comparing the observed distance with the best and average reassignments of the same frequencies. A negative score means that two independent draws are farther apart on average than under random reassignment.
+
+The lower endpoint calibrates negative scores. For two positive weights, Ferrer-i-Cancho~\cite[Appendix~B.3]{ferrer} already gave both endpoint values below. He asked whether adding more than three positive weights could push the three-constituent score below \(-3/2\). Our earlier papers~\cite{su3,su4} gave the sharp bounds for arbitrary support and classified equality. Here we use a common proof to determine how much of that classification survives a small error in the score. This distinction matters for frequency data, where exact ties need not persist under perturbation.
+
+\subsection{The index}
+Let \(V\) be the \(N=k!\) linear orders of \(k\) labelled constituents. The distance \(d(u,v)\) is the minimum number of adjacent swaps from \(u\) to \(v\). Write \(\bar u\) for the reverse of \(u\).
+For nonnegative weights \(p=(p_u)_{u\in V}\) let
+\[
+ D(p)=\sum_{u,v\in V} p_up_vd(u,v),\qquad
+ L(p)=\min_{\sigma}D(p\circ\sigma),\qquad
+ R(p)=\frac{1}{N!}\sum_{\sigma}D(p\circ\sigma),
+\]
+where \(\sigma\) runs over all permutations of \(V\). The index and observed range are
+\[
+       \Omega=\frac{R-D}{R-L}\quad(R>L),\qquad
+       w=\max_u p_u-\min_u p_u.
+\]
+We omit the argument \(p\) when it is clear. Positive rescaling preserves the score. All interval lengths below scale with \(w\).
+
+\subsection{Results}
+\begin{theorem}\label{main}
+For \(k=3,4\) use the constants
+\[
+\begin{array}{c|r|rr|c|c|c}
+ k&N&A&B&-B/A&c_k&b_k\\ \hline
+ 3&6&2&3&-3/2&11/5&14/5\\
+ 4&24&49&66&-66/49&4&1960/23
+\end{array}
+\]
+For every nonnegative \(p\), \(A D+B L\le(A+B)R\) and \(0\le R-L\le b_k w^2\). The latter constant is best possible. The denominator vanishes exactly when at least \(N-1\) weights coincide. If \(R>L\), the following hold.
+\begin{enumerate}
+\item \(\Omega\ge-B/A\), with equality precisely for
+\[
+ p=c\one+x e_u+y e_{\bar u},\qquad xy>0,
+\]
+where \(e_u\) is a unit coordinate vector and all entries are nonnegative.
+\item Put \(\varepsilon=\Omega+B/A\). Remove either one largest or one smallest weight, or two largest or two smallest weights at mutually reversed orders. Some such choice leaves a list of range at most \(c_k\varepsilon w\).
+\end{enumerate}
+\end{theorem}
+
+Replacing the remaining weights by the midpoint of their range changes each weight by at most \(c_k\varepsilon w/2\). Replacing them by their mean preserves the total mass and changes each by at most \(c_k\varepsilon w\). The resulting list may have just one exceptional weight. Its score would then be undefined. We do not assert optimality of \(c_k\).
+
+\begin{corollary}\label{support}
+For each support size \(m=2,\ldots,N\) the infimum of defined scores is \(-B/A\). It is attained exactly for \(m\in\{2,N-2,N-1,N\}\).
+\end{corollary}
+\begin{proof}
+In the equality pattern, a zero background gives support two. A positive background allows zero, one or two of the exceptional entries to vanish. All cases occur, using exceptional entries and background in that order \((1,1,0)\), \((0,0,1)\), \((0,1,2)\) or \((1,2,3)\), respectively for support \(2,N-2,N-1,N\). To approximate the endpoint at any other support size, start with equal positive weights on two reversed vertices and add the same small positive weight at \(m-2\) more vertices. The denominator stays positive near the limit because \(L\) is the minimum of finitely many continuous functions. Normalize if desired.
+\end{proof}
+
+\section{A certificate from nested sets}\label{layers}
+The next argument works on any \(N\ge5\) vertices with a symmetric distance matrix having zero diagonal, smallest positive off-diagonal entry \(a>0\), no off-diagonal zeros, largest entry \(b\), and constant row sum \((N-1)\mu\) with \(a<\mu<b\). A diameter pair is a pair at distance \(b\). Averaging distinct ordered pairs gives
+\[
+ R=\mu\sum_{u\ne v}p_up_v .
+\]
+Choose positive \(A,B\) with \(B/A=(b-\mu)/(\mu-a)\). This ratio follows by placing just two positive weights at distance \(b\), since a minimizing reassignment places them at distance \(a\).
+
+Sort the weights \(s_1\ge\cdots\ge s_N\) at vertices \(x_1,\ldots,x_N\), breaking ties arbitrarily. Set \(P_i=\{x_1,\ldots,x_i\}\), \(s_{N+1}=0\), and \(t_i=s_i-s_{i+1}\). Then \(p=\sum_i t_i\one_{P_i}\) and \(\sum_{i<N}t_i=w\). For \(1\le i\le j\le N\) define
+\[
+ H(X,Y)=\sum_{u\in X,v\in Y}d(u,v),\qquad
+ M_{ij}=\max_{\substack{X\subseteq Y\\|X|=i,\,|Y|=j}}H(X,Y),\qquad
+ J_{ij}=\mu i(j-1).
+\]
+The last expression is the mean for two nested sets of those sizes. Exactly \(i\) of their \(ij\) ordered pairs are on the diagonal. Use symmetry to extend all coefficient arrays to \(j<i\).
+
+Choose a fixed reference list with prefixes \(I_i\), and let \(I_i'\) be the prefixes of the list read backwards. Average the costs of placing the sorted weights in these two orders. The coefficients and the average cost are
+\[
+ \hh_{ij}=\tfrac12\bigl(H(I_i,I_j)+H(I_i',I_j')\bigr),\qquad
+ \widehat D=\sum_{i,j}t_it_j\hh_{ij}\ge L .
+\]
+Define
+\[
+ \begin{split}
+ C_{ij}&=(A+B)J_{ij}-A M_{ij}-B\hh_{ij},\qquad K_{ij}=J_{ij}-\hh_{ij},\\
+ E_{ij}&=C_{ij}+A\bigl(M_{ij}-H(P_i,P_j)\bigr),\qquad
+ S=(A+B)R-A D-B L .
+ \end{split}
+\]
+When either index is \(N\), each of \(J,M,\hh,H(P_i,P_j)\) equals the other three by the row sums. Hence the terms with \(t_N\) cancel. On the proper indices \(1,\ldots,N-1\), writing \(F[t]=\sum_{i,j<N}t_it_j F_{ij}\) and \(z=\widehat D-L\), we obtain
+\begin{equation}\label{decomp}
+ S=E[t]+Bz,\qquad R-L=K[t]+z,\qquad z\ge0.
+\end{equation}
+This follows by expanding each nested-indicator representation in the two arguments of the corresponding quadratic form.
+
+\subsection{The two endpoint blocks}
+Assume that \(C_{ij}\ge0\) throughout and \(C_{ij}>0\) on the proper indices outside \(\{1,2\}^2\cup\{N-2,N-1\}^2\). Define \(U=\{1\}\), adjoining \(2\) only if \(x_1,x_2\) form a diameter pair. Define \(V_-=\{N-1\}\), adjoining \(N-2\) only if \(x_{N-1},x_N\) form a diameter pair. We write \(t(F)=\sum_{i\in F}t_i\) and
+\[
+                  m_*=\max\{t(U),t(V_-)\}.
+\]
+Deleting the first \(|U|\) entries leaves range \(w-t(U)\), and deleting the last \(|V_-|\) leaves range \(w-t(V_-)\).
+
+\begin{lemma}\label{charged}
+Let \(\delta=\min_{u\ne v,\ d(u,v)<b}(b-d(u,v))\). Form \(F\) from \(C\) as follows. If \(2\notin U\), add \(A\delta\) to entries \((1,2),(2,1)\) and \(2A\delta\) to \((2,2)\). If \(N-2\notin V_-\), make the reflected additions at the other end, reflecting \(i\) to \(N-i\) in both indices. Then \(E\ge F\ge0\) entrywise and
+\[
+       S\ge F[t]\ge\gamma w(w-m_*),
+ \qquad
+ \gamma=\min\{A\delta,\ \min_{i,j<N,\ C_{ij}>0}C_{ij}\}.
+\]
+\end{lemma}
+\begin{proof}
+The maxima \(M_{12}\) and \(M_{22}\) are \(b\) and \(2b\). A pair below the diameter loses at least \(\delta\) and \(2\delta\) respectively. For the other end use
+\begin{equation}\label{comp}
+ H(V\setminus X,V\setminus Y)
+    =(N-|X|-|Y|)(N-1)\mu+H(X,Y).
+\end{equation}
+Complementation exchanges the nesting direction, and the added term is independent of the sets of fixed sizes. Thus the losses from the maximum are the same. Outside \(U^2\cup V_-^2\) every entry of \(F\) is at least \(\gamma\). In each row, columns of total weight at least \(w-m_*\) are outside these squares. Multiply the row bound by \(t_i\) and sum. Equation~\eqref{decomp} gives the first inequality.
+\end{proof}
+
+\begin{proposition}\label{equality}
+Under these certificate assumptions, \(R=L\) exactly for lists with at least \(N-1\) equal entries. Otherwise the score is bounded below by \(-B/A\). Equality occurs exactly at two strict exceptions of the same sign on a diameter pair.
+\end{proposition}
+\begin{proof}
+If \(R=L\), every reassignment cost equals its mean, so \(S=0\). If \(R>L\), then \(S=A(R-L)(\Omega+B/A)\), nonnegative by Lemma~\ref{charged}. In either case \(S=0\) forces \(w=0\) or \(m_*=w\). Thus after deleting one entry or an allowable pair at one end, all remaining entries coincide.
+
+For \(p=c\one+x e_u+y e_v\) with \(u\ne v\), expansion gives
+\[
+ D=c^2 N(N-1)\mu+2c(x+y)(N-1)\mu+2xy\,d(u,v).
+\]
+If at most one weight differs, the cost is independent of placement. For two strict exceptions from the same end we have \(xy>0\), and \(L,R\) replace \(d(u,v)\) by \(a,\mu\) respectively. Hence \(R-L=2xy(\mu-a)>0\), and \(\Omega=(\mu-d(u,v))/(\mu-a)\). This proves both implications.
+\end{proof}
+
+\section{A scale-free stability estimate}\label{norm}
+We now bound the residual range \(w-m_*\) directly in terms of the score. To avoid a large constant from a uniform estimate on \(R-L\), we compare the two forms in~\eqref{decomp} before taking a maximum.
+
+Choose \(U_0,V_0\) to be \(U,V_-\) in either order with \(t(U_0)\ge t(V_0)\). Let \(\mathcal R\) consist of the vectors on the proper indices given by
+\[
+ e_i\quad (i\notin V_0),\qquad
+ e_i+e_j\quad(i\in U_0,\ j\in V_0).
+\]
+Every nonnegative \(t\) with this ordering of masses is a nonnegative combination of these vectors. Indeed, when \(t(U_0)>0\), give \(e_i+e_j\) coefficient \(t_it_j/t(U_0)\). These coefficients use all the mass on \(V_0\) and at most the available mass at each \(i\in U_0\). The remainder uses singletons. When \(t(U_0)=0\), both blocks are empty of mass and singletons suffice.
+
+For \(x\in\mathcal R\) write \(w_x=\sum_i x_i\), \(u_x=\sum_{i\notin U_0}x_i\). For a symmetric matrix \(T\) use \(T(x,y)=\sum_{i,j}T_{ij}x_i y_j\). A cyclic sum on a triple \((x,y,z')\) runs over the three rotations, including repetitions.
+
+\begin{lemma}\label{triple}
+Suppose \(0<\lambda\le B\) and, for every triple of vectors in \(\mathcal R\),
+\begin{equation}\label{cyc}
+ \sum_{\mathrm{cyc}} F(x,y)w_{z'}
+     \ \ge\ \lambda\sum_{\mathrm{cyc}} K(x,y)u_{z'} .
+\end{equation}
+If \(R>L\), the residual range satisfies
+\[
+                 w-m_*\le (A/\lambda)\,(\Omega+B/A)\,w .
+\]
+\end{lemma}
+\begin{proof}
+Write \(t=\sum_x q_x x\) with \(q_x\ge0\). Multiply~\eqref{cyc} by \(q_x q_y q_{z'}\) and sum over all ordered triples. Each rotation contributes the same amount, giving \(F[t]w\ge\lambda K[t](w-m_*)\). Also \(Bzw\ge\lambda z(w-m_*)\). Therefore
+\[
+ S w\ge(F[t]+Bz)w\ge\lambda (R-L)(w-m_*).
+\]
+Use \(S=A(R-L)(\Omega+B/A)\) and divide by \(\lambda(R-L)>0\).
+\end{proof}
+
+\section{Checking the two swap distances}\label{finite}
+Represent an order by the rank vector \((u_1,\ldots,u_k)\) where \(u_i\) is the position of constituent \(i\). Two vectors have distance equal to the number of constituent pairs on which their relative orders disagree. Each adjacent swap corrects at most one disagreement, and sorting by adjacent inversions achieves this count. Thus \(a=1\), \(b=\binom k2\) and \(\delta=1\). The unique vertex at distance \(b\) from \(u\) has entries \(k+1-u_i\). Exactly half the permutations reverse each pair, so \((N-1)\mu=Nb/2\). Relabelling constituents acts transitively by isometries.
+
+For \(k=3\) number the six orders \(0\) through \(5\) in cyclic order
+\[
+ \mathrm{SVO},\quad\mathrm{SOV},\quad\mathrm{OSV},\quad
+ \mathrm{OVS},\quad\mathrm{VOS},\quad\mathrm{VSO}.
+\]
+Here \(d(u,v)=\min\{|u-v|,6-|u-v|\}\). Use the reference list \((0,1,5,2,4,3)\). For \(k=4\) read the following rank vectors by rows.
+\[
+\begin{array}{rrrrrrrr}
+1234&1324&2134&3124&1243&1342&1423&2314\\
+2341&2143&3214&2431&3241&1432&4132&4123\\
+3142&2413&4213&4312&3412&4231&3421&4321
+\end{array}
+\]
+
+\begin{lemma}\label{checked}
+For both reference lists the assumptions of Lemma~\ref{charged} hold. The proper zeros of \(C\) are exactly the two endpoint squares. The values of \(\gamma\) are \(1\) and \(32\). Inequality~\eqref{cyc} holds for both choices of each endpoint block and both orders of the blocks, with \(\lambda=10/11\) and \(49/4\), respectively.
+\end{lemma}
+\begin{proof}
+We supply the finite computations in reproducible form. For a fixed outer set \(Y\) of size \(j\), the best inner set of size \(i\) takes the \(i\) largest values of \(\sum_{v\in Y}d(u,v)\) among \(u\in Y\). By transitivity we need only \(Y\) containing the first reference vertex. The following pseudocode computes all maxima.
+\begin{quote}\small
+Initialize all \(M_{ij}\) to zero. Visit each subset \(Y\) containing the first vertex exactly once. For \(j=|Y|\), sort its \(j\) scores in decreasing order. Starting at zero, add each next score to a running sum. After addition \(i\), replace \(M_{ij}\) by the larger of this sum and its current value.
+\end{quote}
+The implementation visits subsets in Gray code order, updating the scores by one distance column at a time. Put \(W_{ij}=H(I_i,I_j)\), \(C^0=(A+B)J-AM-BW\), \(K^0=J-W\). For proper indices the complement identity~\eqref{comp} gives
+\[
+ C_{ij}=\tfrac12(C^0_{ij}+C^0_{N-i,N-j}),\qquad
+ K_{ij}=\tfrac12(K^0_{ij}+K^0_{N-i,N-j}).
+\]
+Indeed \(I_i'=V\setminus I_{N-i}\), and the same constant is added to each distance sum and its mean. The two graphs have \(\mu=9/5,72/23\), so \((A+B)\mu=9,360\), respectively. All entries of \(C^0\) are integers. Averaging the two lists raises the smallest positive entry from \(11\) to \(32\) for \(k=4\).
+
+We form \(F\) for each of the four possibilities for \((|U|,|V_-|)\). For each order of the blocks, form \(\mathcal R\) as above and compute \(F(x,y)\), \(K(x,y)\) by summing at most four entries each. Both sides of~\eqref{cyc} are symmetric in the three arguments. The table counts all unordered triples with repetition, summed over the eight choices. In the last column we divide the left cyclic sum by the right cyclic sum \emph{before} multiplying by \(\lambda\), over strictly positive denominators. Nonpositive denominators are automatic.
+\[
+\begin{array}{c|r|r|r|c}
+ k & \text{outer sets} & i\le j\text{ entries} &\text{triples}&\text{least ratio}\\ \hline
+ 3&32&21&420&10/11\\
+ 4&8\,388\,608&300&20\,250&12489/971
+\end{array}
+\]
+These ratios give the asserted choices since \(12489/971>49/4\). The supplementary files list \(M,W,C^0\) and reproduce the calculations using integers and rational numbers. The unaveraged tables also agree with the earlier enumerations~\cite{su3,su4}, which used a different enumeration for four constituents.
+\end{proof}
+
+\subsection{The largest possible denominator at fixed range}
+\begin{proposition}\label{cap}
+Let \(d\) have the constant row sum used in Section~\ref{layers}. Then
+\[
+ \max_{p\ge0,\ w=1}(R-L)
+       =\max_{Y\subseteq V}\bigl(\mu |Y|(|Y|-1)-H(Y,Y)\bigr).
+\]
+For the two swap metrics these maxima equal \(14/5\) and \(1960/23\), attained on sets of sizes \(3\) and \(12\), respectively.
+\end{proposition}
+\begin{proof}
+Translating every entry by the same constant changes \(R,D,L\) equally, since the row sums coincide. Subtract the minimum, placing the weights in \([0,1]\). As \(R\) is unchanged by rearrangement, the maximum of \(R-L\) is the maximum of \(R-D\) over this cube. With all other coordinates fixed, \(R-D\) is affine in each coordinate separately because its matrix has zero diagonal. Successively moving each coordinate to a maximizing endpoint never decreases the value. A pair at distance \(a<\mu\) gives a positive value, so no constant vector maximizes it. This proves the identity. In the outer-set loop above, sum all \(j\) scores to obtain \(H(Y,Y)\). The empty set has value zero. Taking the maximum of \(9j(j-1)-5H(Y,Y)\) in the six-vertex case gives \(14\). The maximum of \(72j(j-1)-23H(Y,Y)\) in the other case is \(1960\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The constants satisfy \(B/A=(b-\mu)/(\mu-a)\). Lemma~\ref{checked} and Proposition~\ref{equality} give the bound and both classifications. Lemma~\ref{triple} yields \(c_k=A/\lambda\), and Proposition~\ref{cap} gives the sharp denominator estimate after scaling by \(w^2\). Constant weights give zero on both sides of the latter inequality.
+\end{proof}
+
+\section{Verification and scope}
+The \href{https://github.com/piggy20060821/word-order-four/tree/cf446c7f844b7617ca488b5e45f8758f32a81e8c/unified/checks}{supplementary computation} contains the two coefficient tables, a C++17 enumerator, an exact Python check of the triple inequalities and a replay script. No optimization oracle or floating-point tolerance is used. The tables provide sufficient certificates for these two graphs. They do not establish the analogous statements for larger numbers of constituents. The bounds are mathematical constraints on scores, with no assertion about observed language frequencies.
+
+The \href{https://github.com/piggy20060821/word-order-three-equality/blob/3bfd725c2755c6f6fe7ea37c65c93895628321e2/standalone/WordOrderOmega.lean}{three-constituent project} verifies the sharp bound, equality and degeneracy in sorted coordinates. The \href{https://github.com/piggy20060821/word-order-four/tree/fb7e9a7d0a6284fa3e4d7cc6e72a26f218188697}{four-constituent project} checks the endpoint, equality and support results, using \texttt{native\_decide} for finite checks and thus relying on native evaluation. Both use Lean~4.36.0. In the new file \href{https://github.com/piggy20060821/word-order-four/blob/cf446c7f844b7617ca488b5e45f8758f32a81e8c/WordOrderFour/Stability.lean}{\texttt{Stability.lean}}, \texttt{concentration} proves the row estimate, \texttt{radius} the midpoint bound, and \texttt{certificate} and \texttt{normalized} the summation and excess steps of Lemma~\ref{triple}. These general declarations use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The reduction to the listed vectors, the new numerical checks and the maximum-denominator argument are justified here and by the supplementary computations. No end-to-end Lean proof of the new stability estimates is claimed.
+
+\paragraph{Provenance and AI use.}
+This manuscript combines~\cite{su3,su4}. The initial three-constituent investigation used Jarvis. The earlier projects included author-supplied certificates. OpenAI Codex helped with the earlier proofs and generated most of this revision, including the stability arguments, code and verification runs. No human verification of the additions is claimed.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{franco}
+V.~Franco-S\'anchez, A.~Mart\'{\i}-Llobet and R.~Ferrer-i-Cancho,
+Swap distance minimization beyond entropy minimization in word order variation,
+\emph{Journal of Quantitative Linguistics} \textbf{33} (2026), 305--353.
+\href{https://doi.org/10.1080/09296174.2025.2585611}{doi:10.1080/09296174.2025.2585611}.
+
+\bibitem{ferrer}
+R.~Ferrer-i-Cancho,
+How to measure the optimality of word or gesture order with respect to the principle of swap distance minimization,
+\href{https://arxiv.org/abs/2604.01938v7}{arXiv:2604.01938v7} (2026).
+
+\bibitem{su3}
+X. Su, Sharp bounds and equality cases for three-constituent word-order optimality, version 2 (2026).
+\href{https://doi.org/10.5281/zenodo.25010612}{doi:10.5281/zenodo.25010612}.
+\bibitem{su4}
+X. Su, The sharp lower bound and equality cases for four-constituent word-order optimality (2026).
+\href{https://doi.org/10.5281/zenodo.24994910}{doi:10.5281/zenodo.24994910}.
+\end{thebibliography}
+\end{document}
