@@ -1,0 +1,4 @@
+6 vertices, 32 outer sets, 21 inequalities; nonterminal zeros: (1,1) (1,2) (2,2) (4,4) (4,5) (5,5)
+Minimum positive slack = 1, scale = 2
+24 vertices, 8388608 outer sets, 300 inequalities; nonterminal zeros: (1,1) (1,2) (2,2) (22,22) (22,23) (23,23)
+Minimum positive slack = 11, scale = 49
