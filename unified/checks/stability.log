@@ -1,3 +1,5 @@
 'LayerStability.concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LayerStability.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LayerStability.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerStability.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerStability.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]

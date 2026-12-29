@@ -39,6 +39,9 @@ int run(bool four) {
  }
  ofstream table(four?"coefficients24.csv":"coefficients6.csv");
  assert(table); table<<"i,j,M,W,C\n";
+ // Maximize mean cost minus diagonal cost on binary weight vectors.
+ int cap=0,minK=0;
+ const int muNum=four?72:9, muDen=four?23:5;
  int gamma=999;
  int checked=0;unsigned mask=1;
  for(unsigned k=0;k<(1u<<(n-1));k++) {
@@ -49,6 +52,10 @@ int run(bool four) {
   }
   int values[24],j=0;
   for(unsigned b=mask;b;b&=b-1)values[j++]=score[__builtin_ctz(b)];
+  int diagonal=0;
+  for(int l=0;l<j;l++)diagonal+=values[l];
+  int gap=muNum*j*(j-1)-muDen*diagonal;
+  if(gap>cap || (gap==cap && j<minK)) {cap=gap;minK=j;}
   sort(values,values+j,greater<int>()); int tot=0;
   for(int i=1;i<=j;i++){tot+=values[i-1];M[i][j]=max(M[i][j],tot);}
  }
@@ -71,6 +78,9 @@ int run(bool four) {
  int beta=four?49:2;
  assert(gamma<=beta);
  cout<<"Minimum positive slack = "<<gamma<<", scale = "<<beta<<endl;
+ assert(cap==(four?1960:14));assert(minK==(four?12:3));
+ cout<<"Maximum drop per squared range = "<<cap<<"/"<<muDen
+     <<", smallest attaining size = "<<minK<<endl;
  table.close();assert(table.good());
  return 0;
 }

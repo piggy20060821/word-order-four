@@ -89,3 +89,87 @@ theorem radius {w m a b x : ℝ} (hw : 0 < w) (hg : 0 < γ)
 #print axioms tight
 #print axioms radius
 end LayerStability
+/- The cyclic identity used for the dimensionless stability estimate. -/
+namespace LayerStability
+open Finset
+variable {I : Type*} [Fintype I]
+
+def linear (t v : I → ℝ) : ℝ := ∑ i, t i * v i
+def square (t : I → ℝ) (F : I → I → ℝ) : ℝ := ∑ i, ∑ j, t i * t j * F i j
+def tri (t : I → ℝ) (f : I → I → I → ℝ) : ℝ :=
+  ∑ i, ∑ j, ∑ k, t i * t j * t k * f i j k
+def cyclic (F : I → I → ℝ) (v : I → ℝ) (i j k : I) : ℝ :=
+  F i j * v k + F j k * v i + F k i * v j
+
+private theorem rotate (t : I → ℝ) (f : I → I → I → ℝ) :
+    tri t (fun i j k ↦ f j k i) = tri t f := by
+  unfold tri
+  rw [sum_comm]
+  apply sum_congr rfl
+  intro x _
+  rw [sum_comm]
+  apply sum_congr rfl
+  intro y _
+  apply sum_congr rfl
+  intro z _
+  ring
+
+private theorem part (t v : I → ℝ) (F : I → I → ℝ) :
+    tri t (fun i j k ↦ F i j * v k) = square t F * linear t v := by
+  unfold tri square linear
+  simp only [sum_mul]
+  simp only [mul_sum]
+  apply sum_congr rfl
+  intro i _
+  apply sum_congr rfl
+  intro j _
+  apply sum_congr rfl
+  intro k _
+  ring
+
+private theorem triple (t v : I → ℝ) (F : I → I → ℝ) :
+    tri t (cyclic F v) = 3 * (square t F * linear t v) := by
+  have a := rotate t (fun i j k ↦ F i j * v k)
+  have b := rotate t (fun i j k ↦ F j k * v i)
+  have c := part t v F
+  have ex : tri t (cyclic F v) = tri t (fun i j k ↦ F i j * v k) +
+      tri t (fun i j k ↦ F j k * v i) + tri t (fun i j k ↦ F k i * v j) := by
+    simp only [tri,cyclic,mul_add,sum_add_distrib]
+  rw [ex,b,a,c]
+  ring
+
+/-- A finite certificate on triples of rays controls every nonnegative combination. -/
+theorem certificate {t w u : I → ℝ} {E K : I → I → ℝ} {c : ℝ}
+    (ht : ∀ i, 0 ≤ t i) (h : ∀ i j k, c * cyclic K u i j k ≤ cyclic E w i j k) :
+    c * square t K * linear t u ≤ square t E * linear t w := by
+  have s : c * tri t (cyclic K u) ≤ tri t (cyclic E w) := by
+    unfold tri
+    simp only [mul_sum]
+    apply sum_le_sum
+    intro i _
+    apply sum_le_sum
+    intro j _
+    apply sum_le_sum
+    intro k _
+    have r := mul_le_mul_of_nonneg_left (h i j k)
+      (mul_nonneg (mul_nonneg (ht i) (ht j)) (ht k))
+    calc
+      _ = t i * t j * t k * (c * cyclic K u i j k) := by ring
+      _ ≤ _ := r
+  rw [triple, triple] at s
+  linarith only [s]
+
+/-- Adding the excess over the true minimum preserves the normalized inequality. -/
+theorem normalized {S T C K z c B d w : ℝ}
+    (hw : 0 ≤ w) (hd : d ≤ w) (hc : 0 ≤ c) (bound : c ≤ B)
+    (hz : 0 ≤ z) (price : C + B*z ≤ S) (den : T = K+z)
+    (core : c*K*d ≤ C*w) : c*T*d ≤ S*w := by
+  have first := mul_le_mul_of_nonneg_left hd (mul_nonneg hc hz)
+  have second := mul_le_mul_of_nonneg_right bound (mul_nonneg hz hw)
+  have third := mul_le_mul_of_nonneg_right price hw
+  rw [den]
+  linarith only [first,second,third,core]
+
+#print axioms certificate
+#print axioms normalized
+end LayerStability
